@@ -1,0 +1,26 @@
+/* Logo width: 24vw up to 420px (no min(): the Samsung TV browser is Chrome 76) */
+:root { --cit-splash-w: 420px; --cit-splash-gap: 74px; }
+@media (max-width: 1750px) { :root { --cit-splash-w: 24vw; --cit-splash-gap: 4.2vw; } }
+/* Citadel option "loading-splash": the screen shown while the app loads. Pure black instead of grey,
+   a smaller wordmark, a slow light sheen across it and a thin iridescent pulse beneath. */
+.splashLogo {
+  position: fixed; right: 0; bottom: 0; width: auto; height: auto; transform: none; left: 0; top: 0;
+  background: url(../citadel-logo.png) center / var(--cit-splash-w) auto no-repeat, var(--cit-black);
+  animation: cit-splash-in .8s var(--cit-ease) both;
+}
+.splashLogo::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 255, 255, .7) 50%, transparent 58%) 0 0 / 300% 100% no-repeat;
+  -webkit-mask: url(../citadel-logo.png) center / var(--cit-splash-w) auto no-repeat;
+  mask: url(../citadel-logo.png) center / var(--cit-splash-w) auto no-repeat;
+  animation: cit-sheen 2.6s .5s ease-in-out infinite;
+}
+.splashLogo::before {
+  content: ""; position: absolute; left: 50%; top: calc(50% + var(--cit-splash-gap)); width: var(--cit-splash-w); height: 2px;
+  margin-left: calc(var(--cit-splash-w) / -2); border-radius: 2px;
+  background: var(--cit-iris) 0 0 / 40% 100% no-repeat, rgba(255, 255, 255, .06);
+  animation: cit-pulse 1.6s var(--cit-ease) infinite;
+}
+@keyframes cit-splash-in { from { opacity: 0; } }
+@keyframes cit-sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes cit-pulse { from { background-position: -70% 0, 0 0; } to { background-position: 170% 0, 0 0; } }

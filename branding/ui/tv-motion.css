@@ -1,0 +1,5 @@
+/* Citadel option "tv-motion": how rows move under the remote. Jellyfin slides a row in 270 ms with a plain
+   ease-out (set inline, hence !important); this glides it in 460 ms on a softer curve that settles gently.
+   Page scrolling between rows is Jellyfin's own Settings > Controls > "Enable smooth scroll" (on by default on
+   Samsung TVs, off in browsers): turn it on rather than adding code. TV layout only, CSS only. */
+html.layout-tv .scrollSlider.animatedScrollX { transition: transform 460ms cubic-bezier(.22, .8, .24, 1) !important; }

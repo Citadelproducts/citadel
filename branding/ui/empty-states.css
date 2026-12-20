@@ -1,0 +1,17 @@
+/* Citadel option "empty-states": nothing-here screens get one calm design: an icon in an iridescent ring, a short
+   title, a hint. Search "No results" (Jellyfin's own message) and an empty Favorites tab (via empty-states.js). */
+html .citadel-empty, html #searchPage .noItemsMessage {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  min-height: 46vh; padding: 2em; color: var(--cit-dim); font-size: 1.05em; animation: cit-empty-in .7s var(--cit-ease) both;
+}
+@keyframes cit-empty-in { from { opacity: 0; transform: translateY(14px); } }
+html .citadel-empty::before, html #searchPage .noItemsMessage::before {
+  font-family: "Material Icons"; font-size: 2.4em; line-height: 1; color: var(--cit-text);
+  display: flex; align-items: center; justify-content: center; width: 2.1em; height: 2.1em; margin-bottom: .55em; border-radius: 50%;
+  border: 2px solid transparent; background: linear-gradient(#0c0c10, #0c0c10) padding-box, var(--cit-iris) border-box;
+  box-shadow: 0 20px 60px -20px rgba(60, 207, 214, .5);
+}
+html .citadel-empty-favorites::before { content: "\e87d"; }          /* favorite */
+html #searchPage .noItemsMessage::before { content: "\e8b6"; }       /* search */
+html .citadel-empty-title { font-size: 1.6em; font-weight: 700; letter-spacing: -.015em; color: var(--cit-text); margin-bottom: .35em; }
+html .citadel-empty-text { max-width: 30em; line-height: 1.55; }

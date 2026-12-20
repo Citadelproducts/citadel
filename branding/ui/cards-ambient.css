@@ -1,0 +1,19 @@
+/* Citadel option "cards-ambient": the focused card glows in its own colours, as if the artwork were lit
+   from behind (a blurred copy of the poster spills onto the page). Inspired by Dribbble streaming cards.
+   The image copy is set by cards-ambient.js, because the poster is an inline style CSS can't read. */
+.card .cardBox { transition: transform 320ms var(--cit-ease); }
+.card .cardScalable, .card .cardImageContainer { border-radius: 14px; }
+.card:focus > .cardBox, .card-hoverable:hover > .cardBox { transform: scale(1.07); }
+.card:focus .cardBox .cardScalable, .card-hoverable:hover .cardBox .cardScalable { border-color: transparent !important; }
+.card .cardScalable::before {
+  content: ""; position: absolute; inset: 4% -10% -16%; z-index: -1; border-radius: 40px; pointer-events: none;
+  background: var(--cit-poster) center / cover no-repeat;
+  filter: blur(36px) saturate(2) brightness(1.3);
+  opacity: 0; transform: scale(.9); transition: opacity 420ms var(--cit-ease), transform 420ms var(--cit-ease);
+}
+.card:focus .cardScalable::before, .card-hoverable:hover .cardScalable::before { opacity: 1; transform: scale(1.04); }
+/* The artwork is its own layer (contain: layout), so lift the titles above its glow */
+.card .cardText { position: relative; z-index: 1; }
+.card:focus .cardText-first, .card-hoverable:hover .cardText-first { color: var(--cit-text); font-weight: 600; }
+.layout-tv .padded-top-focusscale { padding-top: 1.6em; margin-top: -1.6em; }
+.layout-tv .padded-bottom-focusscale { padding-bottom: 2.6em; margin-bottom: -2.6em; }

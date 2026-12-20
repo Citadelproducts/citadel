@@ -1,0 +1,22 @@
+/* Citadel option "library-toolbar-hover": the library toolbar (Play All, Shuffle, filter/sort/view, A-Z rail) keeps Jellyfin's
+   stock look at rest; only hover and keyboard focus switch its buttons and letters to the Citadel colours. No size or layout changes. */
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButtonBase-root,
+html .alphaPicker-fixed-right .MuiToggleButton-root {
+  transition: background var(--cit-fast) var(--cit-ease), color var(--cit-fast) var(--cit-ease), box-shadow var(--cit-fast) var(--cit-ease);
+}
+/* Play All (stock cyan) turns iridescent */
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButton-containedPrimary:hover, html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButton-containedPrimary:focus {
+  background: var(--cit-iris); color: var(--cit-black);
+}
+/* Shuffle, filter, sort, view, paging: teal text on a faint teal wash */
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButtonBase-root:not(.MuiButton-containedPrimary):not(.Mui-disabled):hover, html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButtonBase-root:not(.MuiButton-containedPrimary):not(.Mui-disabled):focus {
+  background: rgba(60, 207, 214, .16); color: var(--cit-teal);
+}
+html .alphaPicker-fixed-right .MuiToggleButton-root:not(.Mui-selected):hover, html .alphaPicker-fixed-right .MuiToggleButton-root:not(.Mui-selected):focus {
+  background: rgba(60, 207, 214, .2); color: var(--cit-teal);
+}
+/* A-Z rail: the selected letter carries the theme (iridescent) instead of stock cyan; hover stays teal */
+html .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected,
+html .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected:hover, html .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected:focus {
+  background: var(--cit-iris); color: var(--cit-black);
+}

@@ -1,0 +1,38 @@
+/* Citadel option "library-toolbar": the bar above every library grid (the second toolbar in the top bar). Bold title, slim count chip, Play All +
+   Shuffle as one pill (white Play All instead of cyan), round filter/sort/view buttons, and the A-Z strip as a
+   slim glass rail whose letters light up on hover. */
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiTypography-h2 { font-size: 1.9em; font-weight: 700; letter-spacing: -.02em; color: var(--cit-text); }
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiChip-root {
+  height: 1.7em; border-radius: 999px; background: transparent; color: var(--cit-dim); font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--cit-line);
+}
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButtonGroup-root { border-radius: 999px; overflow: hidden; box-shadow: none; }
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButtonGroup-grouped {
+  border: 0 !important; border-radius: 0; height: 2.6em; padding: 0 1.25em; font-weight: 700; text-transform: none; letter-spacing: .01em; box-shadow: none;
+}
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButton-containedPrimary { background: var(--cit-text); color: var(--cit-black); }
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButton-containedPrimary:hover { background: #fff; }
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButtonGroup-lastButton { background: rgba(255, 255, 255, .1); color: var(--cit-text); }
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButtonGroup-lastButton.Mui-disabled { background: rgba(255, 255, 255, .06); color: var(--cit-faint); }
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButtonGroup-root .MuiButtonGroup-grouped + .MuiButtonGroup-grouped { border-left: 1px solid rgba(0, 0, 0, .25) !important; }
+/* Filter, sort, view and paging (MUI text buttons; the top bar's icons are a separate kind, left alone) */
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButton-text:not([aria-controls="library-view-menu"]) {
+  min-width: 0; width: 2.6em; height: 2.6em; margin-left: .35em; border-radius: 50%; color: var(--cit-dim); background: rgba(255, 255, 255, .06);
+  transition: background var(--cit-fast) var(--cit-ease), color var(--cit-fast) var(--cit-ease);
+}
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButton-text:not([aria-controls="library-view-menu"]):hover { background: var(--cit-text); color: var(--cit-black); }
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiButton-text:not([aria-controls="library-view-menu"]).Mui-disabled { background: transparent; color: rgba(255, 255, 255, .2); }
+html .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-root .MuiDivider-root { display: none; }
+
+/* A-Z rail */
+html .alphaPicker-fixed-right .MuiPaper-root {
+  border-radius: 999px; padding: .5em .15em; background: rgba(16, 16, 21, .7);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); box-shadow: inset 0 0 0 1px var(--cit-line);
+}
+html .alphaPicker-fixed-right .MuiToggleButton-root {
+  border: 0; border-radius: 50% !important; width: 1.75em; height: 1.75em; padding: 0; margin: 1px 0;
+  font-size: .78em; font-weight: 700; color: var(--cit-faint);
+  transition: background var(--cit-fast) var(--cit-ease), color var(--cit-fast) var(--cit-ease);
+}
+html .alphaPicker-fixed-right .MuiToggleButton-root:hover { background: var(--cit-text); color: var(--cit-black); }
+html .alphaPicker-fixed-right .MuiToggleButton-root.Mui-selected { background: var(--cit-iris); color: var(--cit-black); }

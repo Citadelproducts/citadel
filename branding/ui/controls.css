@@ -1,0 +1,61 @@
+/* Citadel option "controls" (every selector starts with html: the theme stylesheet loads after ours): one control language for desktop and phone. Pill buttons (white primary,
+   soft secondary), checkboxes become switches with an iridescent track, drop-downs and fields become dark
+   wells with the iridescent edge on focus, round action buttons on the film page. */
+
+/* Buttons */
+html .emby-button.raised {
+  border-radius: 999px; padding: .9em 1.9em; font-weight: 600; letter-spacing: .02em;
+  background: rgba(255, 255, 255, .08); color: var(--cit-text); box-shadow: none;
+  transition: background var(--cit-fast) var(--cit-ease), box-shadow var(--cit-fast) var(--cit-ease), transform var(--cit-fast) var(--cit-ease);
+}
+html .emby-button.raised:hover { background: rgba(255, 255, 255, .14); }
+html .emby-button.raised:focus { background: rgba(255, 255, 255, .14); box-shadow: 0 0 0 3px var(--cit-black), 0 0 0 5px var(--cit-teal); }
+html .emby-button.button-submit { background: var(--cit-text); color: var(--cit-black); }
+html .emby-button.button-submit:hover { background: #fff; transform: translateY(-1px); box-shadow: 0 16px 44px -14px rgba(60, 207, 214, .6); }
+html .emby-button.button-submit:focus { background: #fff; color: var(--cit-black); box-shadow: 0 0 0 3px var(--cit-black), 0 0 0 5px var(--cit-teal), 0 16px 44px -14px rgba(60, 207, 214, .6); }
+html .emby-button.raised.block { margin-top: 1.4em; }
+html .emby-button.button-flat:not(.detailButton):not(.paper-icon-button-light) { border-radius: 999px; }
+html .emby-button.button-flat:not(.detailButton):hover { background: rgba(255, 255, 255, .07); }
+
+/* Round action buttons on the film page (desktop and phone; the TV look is in tv-focus) */
+html.layout-desktop .detailButton, html.layout-mobile .detailButton {
+  width: 3em; height: 3em; padding: 0; margin: 0 .9em 0 0 !important; border-radius: 50%;
+  background: rgba(255, 255, 255, .08); color: var(--cit-text);
+  transition: transform var(--cit-fast) var(--cit-ease), background var(--cit-fast) var(--cit-ease), color var(--cit-fast) var(--cit-ease);
+}
+html.layout-desktop .detailButton.btnPlay, html.layout-mobile .detailButton.btnPlay { width: 3.6em; height: 3.6em; background: var(--cit-text); color: var(--cit-black); }
+html.layout-desktop .detailButton:hover, html.layout-desktop .detailButton:focus { transform: scale(1.08); background: var(--cit-text); color: var(--cit-black); }
+html.layout-desktop .detailButton.btnPlay:hover { box-shadow: 0 16px 44px -12px rgba(60, 207, 214, .65); }
+
+/* Switches (replace the square checkboxes; same input, same label, same keyboard behaviour) */
+html .emby-checkbox-label { padding-left: 3.6em; min-height: 1.6em; }
+html .checkboxOutline {
+  width: 2.6em; height: 1.5em; top: 0; border: 0 !important; border-radius: 999px;
+  background: rgba(255, 255, 255, .16) !important; transition: background var(--cit-slow) var(--cit-ease), box-shadow var(--cit-fast) var(--cit-ease);
+}
+html label.emby-checkbox-label .checkboxOutline > .checkboxIcon.checkboxIcon { display: none !important; }
+html .checkboxOutline::after {
+  content: ""; position: absolute; top: .2em; left: .2em; width: 1.1em; height: 1.1em; border-radius: 50%;
+  background: #d8d8de; box-shadow: 0 2px 6px rgba(0, 0, 0, .45); transition: transform var(--cit-slow) var(--cit-ease), background var(--cit-fast);
+}
+html .emby-checkbox:checked + span + .checkboxOutline { background: var(--cit-iris) !important; }
+html .emby-checkbox:checked + span + .checkboxOutline::after { transform: translateX(1.1em); background: #fff; }
+html .emby-checkbox:focus + span + .checkboxOutline { box-shadow: 0 0 0 3px var(--cit-black), 0 0 0 5px var(--cit-teal); }
+html .checkboxLabel { color: var(--cit-text); }
+html .checkboxFieldDescription { padding-left: 3.6em; }
+
+/* Drop-downs and text fields: dark wells, iridescent edge on focus */
+html .emby-select-withcolor, html .emby-input, html .emby-textarea {
+  border-radius: 14px; border: 1.5px solid transparent; color: var(--cit-text);
+  background: linear-gradient(#0b0b0f, #0b0b0f) padding-box, linear-gradient(var(--cit-line), var(--cit-line)) border-box;
+  transition: box-shadow var(--cit-fast) var(--cit-ease);
+}
+html .emby-select-withcolor { height: 3em; padding: 0 2.6em 0 1em; }
+html .emby-select-withcolor:focus, html .emby-input:focus, html .emby-textarea:focus {
+  outline: none; background: linear-gradient(#0e0e13, #0e0e13) padding-box, var(--cit-iris) border-box;
+  border-color: transparent !important; box-shadow: 0 0 0 5px rgba(60, 207, 214, .08);
+}
+html .emby-select-withcolor option { background: #0e0e13; }
+html .selectLabel, html .inputLabel { color: var(--cit-dim); font-weight: 500; }
+html .selectArrowContainer { color: var(--cit-dim); right: .9em; }
+html .fieldDescription { color: var(--cit-faint); }

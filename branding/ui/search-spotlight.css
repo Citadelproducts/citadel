@@ -1,0 +1,51 @@
+/* Citadel option "search-spotlight": search as the centre of the screen. One large pill field (iridescent edge
+   on focus), the remote keyboard as real keys you can hit from the sofa, suggestions as chips, quiet labels. */
+#searchPage .searchFields { max-width: 1180px; margin: 4vh auto 0; }
+#searchPage .searchFieldsInner { position: relative; }
+#searchPage .searchfields-icon {
+  position: absolute; left: 1.1em; top: 50%; transform: translateY(-50%); z-index: 1;
+  font-size: 1.9em; color: var(--cit-faint); pointer-events: none;
+}
+#searchPage .searchFieldsInner .inputContainer { margin: 0; }
+#searchPage .searchfields-txtSearch {
+  box-sizing: border-box; height: 2.7em; padding: 0 1.2em 0 2.7em; font-size: 1.75em; letter-spacing: -.01em;
+  color: var(--cit-text); border: 1.5px solid transparent; border-radius: 999px;
+  background: linear-gradient(#0b0b0f, #0b0b0f) padding-box, linear-gradient(var(--cit-line), var(--cit-line)) border-box;
+  transition: box-shadow var(--cit-fast) var(--cit-ease);
+}
+#searchPage .searchfields-txtSearch::placeholder { color: var(--cit-faint); }
+#searchPage .searchfields-txtSearch:focus {
+  outline: none; background: linear-gradient(#0e0e13, #0e0e13) padding-box, var(--cit-iris) border-box;
+  box-shadow: 0 0 0 6px rgba(60, 207, 214, .08), var(--cit-glow);
+}
+
+/* Remote keyboard */
+/* Fixed-width keys, 14 per row: Space A-M / N-Z Delete / 0-9 */
+#searchPage .alphaPicker-tv { margin: 1.6em auto 0; max-width: 46.6em; font-size: 1em; }
+#searchPage .alphaPickerRow { display: flex; flex-wrap: wrap; justify-content: center; gap: .4em; margin-bottom: .4em; }
+#searchPage .alphaPickerRow br { display: none; }
+#searchPage .alphaPickerButton-tv {
+  flex: 0 0 auto; width: 2.8em; height: 2.6em; padding: 0; margin: 0; border-radius: 12px;
+  font-size: 1.05em; font-weight: 600; color: var(--cit-dim); background: rgba(255, 255, 255, .05);
+  transition: transform var(--cit-fast) var(--cit-ease), background var(--cit-fast) var(--cit-ease), color var(--cit-fast) var(--cit-ease), box-shadow var(--cit-fast) var(--cit-ease);
+}
+#searchPage .alphaPickerButton-tv:focus {
+  transform: scale(1.14); background: var(--cit-text) !important; color: var(--cit-black) !important;
+  box-shadow: 0 12px 30px -10px rgba(60, 207, 214, .6);
+}
+#searchPage .alphaPickerButton-tv:focus .material-icons { color: var(--cit-black); }
+
+/* Section labels and suggestion chips */
+#searchPage .sectionTitle {
+  font-size: .78em; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--cit-faint);
+}
+#searchPage .searchSuggestions { max-width: 1180px; margin: 3.5em auto 0; text-align: center; }
+#searchPage .searchSuggestionsList { display: flex; flex-wrap: wrap; justify-content: center; gap: .6em; }
+#searchPage .searchSuggestionsList .button-link {
+  padding: .55em 1.2em; border-radius: 999px; background: rgba(255, 255, 255, .06); color: var(--cit-dim);
+  font-weight: 500; transition: transform var(--cit-fast) var(--cit-ease), background var(--cit-fast) var(--cit-ease), color var(--cit-fast) var(--cit-ease);
+}
+#searchPage .searchSuggestionsList .button-link:focus, #searchPage .searchSuggestionsList .button-link:hover {
+  transform: scale(1.05); background: var(--cit-text); color: var(--cit-black); box-shadow: none; text-decoration: none;
+}
+#searchPage .searchResults { margin-top: 1.5em; }

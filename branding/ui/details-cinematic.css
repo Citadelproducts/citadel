@@ -1,0 +1,91 @@
+/* Citadel option "details-cinematic": the film page as a one-sheet. A tall backdrop that dissolves into the page,
+   no grey info band, year/runtime/rating as chips, Video/Audio as technical badges (the Kaleidescape touch),
+   the tagline as a pull quote, a floating poster, tags trimmed to two lines, quiet credits. */
+html #itemDetailPage .itemBackdrop {
+  height: 64vh; max-height: 720px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%); mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  animation: cit-backdrop-in 1.4s var(--cit-ease) both;
+}
+@keyframes cit-backdrop-in { from { opacity: 0; transform: scale(1.04); } }
+html #itemDetailPage .itemBackdrop::after {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(5, 5, 7, .75) 0%, rgba(5, 5, 7, .25) 45%, transparent 70%);
+}
+html #itemDetailPage .detailRibbon { background: none !important; box-shadow: none; }
+/* The art is a fixed page backdrop. The content's background fades in over its first 340px instead of starting
+   solid: no hard line at the top, and as you scroll the solid part covers the art, so text stays on black. */
+html #itemDetailPage .detailPageWrapperContainer {
+  background: linear-gradient(to bottom, transparent 0, var(--jf-palette-background-default, #101010) 340px) !important;
+}
+html #itemDetailPage .detailPagePrimaryContainer, html #itemDetailPage .detailPagePrimaryContent,
+html #itemDetailPage .detailPageSecondaryContainer { background: transparent !important; }
+
+/* The page-wide backdrop behind everything: brighter at the top, darker toward the bottom */
+html[data-citadel-route="details"] .backgroundContainer.withBackdrop {
+  background: linear-gradient(to bottom, rgba(5, 5, 7, .38) 0%, rgba(5, 5, 7, .6) 45%, rgba(5, 5, 7, .85) 100%) !important;
+  opacity: 1 !important;  /* Jellyfin runs this overlay at 86%; set the darkness here instead */
+}
+
+/* Title block */
+html #itemDetailPage .nameContainer .itemName:not(.originalTitle) { font-size: 2.5em; font-weight: 700; letter-spacing: -.022em; line-height: 1.08; color: var(--cit-text); }
+html #itemDetailPage .nameContainer .originalTitle { font-size: 1.02em; font-weight: 500; color: var(--cit-dim); margin-top: .35em; }
+
+/* Year, runtime, rating, scores as chips */
+html #itemDetailPage .itemMiscInfo-primary { flex-wrap: wrap; margin-top: .9em; }
+html #itemDetailPage .itemMiscInfo-primary .mediaInfoItem {
+  margin: 0; padding: .32em .8em; border-radius: 999px; font-size: .86em; font-weight: 600; letter-spacing: .02em;
+  background: rgba(255, 255, 255, .07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); color: var(--cit-text);
+}
+html #itemDetailPage .itemMiscInfo-primary .mediaInfoOfficialRating { border: 0; }
+html #itemDetailPage .itemMiscInfo-primary .starIcon { color: var(--cit-gold); }
+html #itemDetailPage .itemMiscInfo-primary .endsAt { background: none; box-shadow: none; color: var(--cit-dim); font-weight: 500; }
+
+/* Poster: floating, rounded, lit from below */
+html #itemDetailPage .detailImageContainer .cardScalable, html #itemDetailPage .detailImageContainer .cardImageContainer { border-radius: 16px; }
+html #itemDetailPage .detailImageContainer .cardScalable { box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 100px -24px rgba(0, 0, 0, .95); }
+
+/* Video / Audio as technical badges */
+html #itemDetailPage .trackSelections { display: flex; flex-wrap: wrap; margin-bottom: .8em; }
+html #itemDetailPage .trackSelections .selectContainer:not(.hide) { display: flex; align-items: center; margin: 0 1.2em .6em 0; }
+html #itemDetailPage .trackSelections .selectLabel {
+  margin: 0; font-size: .7em; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--cit-faint);
+}
+html #itemDetailPage .trackSelections .detailTrackSelect {
+  width: auto; height: auto; padding: .42em 1em; border: 0; border-radius: 10px; opacity: 1;
+  font-size: .9em; font-weight: 600; color: var(--cit-text); background: rgba(255, 255, 255, .06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+}
+html #itemDetailPage .trackSelections .detailTrackSelect:not([disabled]) { padding-right: 2.2em; }
+/* Phones: long badges (e.g. the Atmos audio track) shrink and end in "…" instead of running off the screen */
+html #itemDetailPage .trackSelections .selectContainer:not(.hide) { max-width: 100%; min-width: 0; }
+html #itemDetailPage .trackSelections .detailTrackSelect { min-width: 0; max-width: 100%; flex: 0 1 auto; text-overflow: ellipsis; overflow: hidden; }
+html #itemDetailPage .trackSelections .detailTrackSelect[disabled] + .selectArrowContainer { display: none; }
+
+/* Tagline as a pull quote, synopsis at reading width */
+html #itemDetailPage .tagline { font-size: 1.55em; font-weight: 400; letter-spacing: -.012em; color: var(--cit-text); margin: .2em 0 .7em; }
+html #itemDetailPage .overview { max-width: 68ch; font-size: 1.06em; line-height: 1.62; color: rgba(245, 245, 247, .78); }
+html #itemDetailPage .itemTags {
+  max-width: 110ch; margin-top: 1.4em; font-size: .86em; color: var(--cit-faint);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+html #itemDetailPage .itemTags .button-link { color: var(--cit-dim); font-weight: 500; }
+
+/* Credits */
+html #itemDetailPage .itemDetailsGroup { margin-top: 1.6em; }
+html #itemDetailPage .detailsGroupItem .label {
+  font-size: .72em; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--cit-faint); padding-top: .25em;
+}
+html #itemDetailPage .detailsGroupItem .content, html #itemDetailPage .detailsGroupItem .content .button-link { color: var(--cit-text); font-weight: 500; }
+
+/* Pages with no backdrop art (people, some films): keep Jellyfin's own 40vh instead of the tall 64vh area,
+   which would be empty black; not less, because the poster is pulled up into it by a fixed offset.
+   No art = no page-wide backdrop (.withBackdrop, desktop) and no inline image on .itemBackdrop (phones draw it there). */
+html .backgroundContainer:not(.withBackdrop) ~ * #itemDetailPage .itemBackdrop:not([style*="url("]) {
+  height: 40vh;  /* and a faint glow in the wordmark's colours instead of an empty black band */
+  background: radial-gradient(ellipse 55% 85% at 28% 0%, rgba(234, 107, 189, .13), transparent 70%),
+              radial-gradient(ellipse 50% 75% at 74% 0%, rgba(60, 207, 214, .11), transparent 70%) !important;
+}
+
+/* Chrome 76 (Samsung TV) has no flex gap: spacing by margins */
+html #itemDetailPage .itemMiscInfo-primary > * { margin: 0 .5em .5em 0; }
+html #itemDetailPage .trackSelections .selectContainer:not(.hide) > * + * { margin-left: .7em; }

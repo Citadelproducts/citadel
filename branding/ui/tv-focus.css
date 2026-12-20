@@ -1,0 +1,67 @@
+/* Citadel option "tv-focus": one focus language for the remote, readable from across the room.
+   Cards lift inside a white ring with a dark gap and an iridescent under-glow; round action buttons
+   fill white; text links get an iridescent underline; neighbours are never shifted. TV layout only. */
+
+/* Cards */
+.layout-tv .card .cardBox { transition: transform 260ms var(--cit-ease); }
+/* Room above and below each row so the lifted ring and glow are never clipped */
+.layout-tv .padded-top-focusscale { padding-top: 1.6em; margin-top: -1.6em; }
+.layout-tv .padded-bottom-focusscale { padding-bottom: 2.2em; margin-bottom: -2.2em; }
+.layout-tv .card.show-animation:focus > .cardBox { transform: scale(1.04); } /* was 1.08: edge cards were cut off on the TV (user, 2026-12-18) */
+.layout-tv .card .cardScalable, .layout-tv .card .cardImageContainer { border-radius: 12px; }
+.layout-tv .card .cardScalable { transition: box-shadow 260ms var(--cit-ease); }
+.layout-tv .card:focus .cardBox:not(.visualCardBox) .cardScalable, .layout-tv .card:focus .cardBox.visualCardBox {
+  border-color: transparent !important; box-shadow: none;
+}
+/* Ring and glow are their own layers BEHIND the tile and its art (user, 2026-12-18): the art always paints on top,
+   on every side. top/right/bottom/left rather than inset, for older TV browsers. */
+.layout-tv .card .cardScalable { isolation: isolate; }
+/* On TVs Jellyfin turns card animation off, and its rule .card:not(.show-animation) { contain: layout style paint }
+   clips everything outside the card box, which cut off the ring's left edge (user's TV photos, 2026-12-18).
+   Lift paint containment on the focused card only, so the ring and glow behind the tile show on every side. */
+html.layout-tv .card:focus { contain: layout style; }
+.layout-tv .card:focus .cardScalable::before, .layout-tv .card:focus .cardScalable::after {
+  content: ""; position: absolute; pointer-events: none;
+}
+.layout-tv .card:focus .cardScalable::before { /* white ring, 3px proud of the tile on every side */
+  top: -3px; right: -3px; bottom: -3px; left: -3px; border-radius: 15px; background: var(--cit-text); z-index: -1;
+}
+.layout-tv .card:focus .cardScalable::after { /* iridescent under-glow, below the ring */
+  top: 0; right: 0; bottom: 0; left: 0; border-radius: 12px; z-index: -2;
+  box-shadow: 0 26px 60px -16px rgba(60, 207, 214, .55), 0 34px 90px -24px rgba(234, 107, 189, .5);
+}
+.layout-tv .card .cardText { color: var(--cit-faint); transition: color 260ms var(--cit-ease); }
+.layout-tv .card:focus .cardText { color: var(--cit-text); }
+.layout-tv .card:focus .cardText-first { font-weight: 600; }
+
+/* Round action buttons (details page: play, trailer, watched, favourite, more) */
+.layout-tv .detailButton {
+  width: 3.1em; height: 3.1em; margin: 0 .75em 0 0 !important; padding: 0; border-radius: 50%;
+  background: rgba(255, 255, 255, .07); color: var(--cit-text);
+  transition: transform 200ms var(--cit-ease), background 200ms var(--cit-ease), box-shadow 200ms var(--cit-ease);
+}
+.layout-tv .detailButton.show-focus:focus {
+  transform: scale(1.12); background: var(--cit-text); color: var(--cit-black);
+  box-shadow: 0 16px 44px -12px rgba(60, 207, 214, .6);
+}
+.layout-tv .detailButton.show-focus:focus .material-icons, .layout-tv .detailButton.show-focus:focus .detailButton-icon { color: var(--cit-black); }
+
+/* Header and other icon buttons: a white disc instead of a 30% jump in size */
+.layout-tv .paper-icon-button-light.show-focus { border-radius: 50%; transition: transform 200ms var(--cit-ease), background 200ms var(--cit-ease), color 200ms var(--cit-ease); }
+.layout-tv .paper-icon-button-light.show-focus:focus { transform: scale(1.1); background: var(--cit-text); color: var(--cit-black) !important; }
+
+/* Text links (tags, director, studios, genres) */
+.layout-tv .button-link.show-focus { transition: color 200ms var(--cit-ease), box-shadow 200ms var(--cit-ease); }
+.layout-tv .button-link.show-focus:focus {
+  transform: none; background: none; color: var(--cit-text);
+  box-shadow: inset 0 -2px 0 var(--cit-teal); border-radius: 0;
+}
+
+/* Text buttons and tabs */
+.layout-tv .emby-tab-button.show-focus:focus { transform: none !important; color: var(--cit-black); background: var(--cit-text) !important; border-radius: 999px; }
+.layout-tv .emby-button.raised.show-focus:focus, .layout-tv .emby-button.button-flat.show-focus:not(.detailButton):focus {
+  transform: scale(1.04); background: var(--cit-text); color: var(--cit-black); border-radius: 999px;
+}
+
+/* No frame on the left of TV cards (user, 2026-12-18): Jellyfin's .5em focus border is removed on that side */
+.layout-tv .card .cardBox.visualCardBox, .layout-tv .card .cardBox:not(.visualCardBox) .cardScalable { border-left-width: 0 !important; }

@@ -1,0 +1,38 @@
+/* Citadel option "cards-caption": a pure cover-art wall. Titles leave the space under each poster and appear
+   only on the focused card, on a dark glass strip that rises over the bottom of the artwork.
+   Inspired by Dribbble streaming-app cards and Kaleidescape's cover-art library. */
+.card .cardBox { position: relative; transition: transform 300ms var(--cit-ease); }
+.card .cardScalable, .card .cardImageContainer { border-radius: 14px; }
+.card .cardBox.cardBox-bottompadded { padding-bottom: 0; }
+.card .cardFooter {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; box-sizing: border-box;
+  padding: 2.2em .9em .8em; border-radius: 0 0 14px 14px; text-align: left;
+  background: linear-gradient(to top, rgba(5, 5, 7, .92) 0%, rgba(5, 5, 7, .7) 55%, transparent 100%);
+  opacity: 0; transform: translateY(10px);
+  transition: opacity 300ms var(--cit-ease), transform 300ms var(--cit-ease);
+}
+.card .cardFooter .cardText { color: var(--cit-dim); padding: 0; text-align: left; }
+.card .cardFooter .cardText-first { color: var(--cit-text); font-weight: 600; }
+.card:focus .cardFooter, .card-hoverable:hover .cardFooter { opacity: 1; transform: none; }
+.card:focus > .cardBox, .card-hoverable:hover > .cardBox { transform: scale(1.06); }
+.card:focus .cardBox .cardScalable, .card-hoverable:hover .cardBox .cardScalable {
+  border-color: transparent !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 24px 60px -18px rgba(0, 0, 0, .9);
+}
+.layout-tv .padded-top-focusscale { padding-top: 1.6em; margin-top: -1.6em; }
+
+/* TV layout: the title lines sit directly in .cardBox (no .cardFooter), so float them over the artwork */
+.layout-tv .card .cardBox > .cardText {
+  position: absolute; left: .9em; right: .9em; z-index: 3; text-align: left; padding: 0;
+  opacity: 0; transform: translateY(10px); transition: opacity 300ms var(--cit-ease), transform 300ms var(--cit-ease);
+}
+.layout-tv .card .cardBox > .cardText-first { bottom: 1.9em; color: var(--cit-text); font-weight: 600; }
+.layout-tv .card .cardBox > .cardText-first:last-child { bottom: .8em; }
+.layout-tv .card .cardBox > .cardText-secondary { bottom: .8em; color: var(--cit-dim); }
+.layout-tv .card:focus .cardBox > .cardText { opacity: 1; transform: none; }
+.layout-tv .card .cardScalable::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 55%; z-index: 2; pointer-events: none;
+  border-radius: 0 0 14px 14px; background: linear-gradient(to top, rgba(5, 5, 7, .94), rgba(5, 5, 7, .55) 50%, transparent);
+  opacity: 0; transition: opacity 300ms var(--cit-ease);
+}
+.layout-tv .card:focus .cardScalable::after { opacity: 1; }

@@ -1,0 +1,52 @@
+/* Citadel option "base-theme": the foundation under every other option. Jellyfin's own palette variables are
+   retinted (cyan accents -> Citadel teal, grey #101010 -> black, panels -> near-black), so every screen,
+   including the admin dashboard, changes at once. Adds a fading glass top bar, calmer titles, slim scrollbars. */
+html:root, html[data-theme] {
+  background-color: var(--cit-black);
+  --jf-palette-primary-main: #3ccfd6; --jf-palette-primary-light: #74dde2; --jf-palette-primary-dark: #2a9aa0;
+  --jf-palette-primary-contrastText: #050507;
+  --jf-palette-primary-mainChannel: 60 207 214; --jf-palette-primary-lightChannel: 116 221 226;
+  --jf-palette-primary-darkChannel: 42 154 160; --jf-palette-primary-contrastTextChannel: 5 5 7;
+  --jf-palette-secondary-main: #3ccfd6; --jf-palette-secondary-light: #74dde2; --jf-palette-secondary-dark: #2a9aa0;
+  --jf-palette-secondary-contrastText: #050507;
+  --jf-palette-secondary-mainChannel: 60 207 214; --jf-palette-secondary-lightChannel: 116 221 226;
+  --jf-palette-secondary-darkChannel: 42 154 160; --jf-palette-secondary-contrastTextChannel: 5 5 7;
+  --jf-palette-background-default: #050507; --jf-palette-background-defaultChannel: 5 5 7;
+  --jf-palette-background-paper: #0e0e12; --jf-palette-background-paperChannel: 14 14 18;
+  --jf-palette-text-primary: #f5f5f7; --jf-palette-text-secondary: rgba(245, 245, 247, .62);
+  --jf-card-borderRadius: 12px;
+}
+html .backgroundContainer:not(.withBackdrop) { background-color: var(--cit-black); }
+
+/* Top bar: at the top of a page, a dark fade over the artwork; once scrolled (MUI switches to colorDefault),
+   frosted glass instead of Jellyfin's grey slab */
+html .MuiAppBar-root { box-shadow: none !important; transition: background-color var(--cit-slow) var(--cit-ease); }
+html .MuiAppBar-root.MuiAppBar-colorTransparent {
+  background: linear-gradient(to bottom, rgba(5, 5, 7, .9) 0%, rgba(5, 5, 7, .55) 60%, rgba(5, 5, 7, 0) 100%) !important;
+}
+html .MuiAppBar-root.MuiAppBar-colorDefault {
+  background: rgba(8, 8, 11, .74) !important; border-bottom: 1px solid rgba(255, 255, 255, .06);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+}
+html .MuiAppBar-root .MuiButton-text { border-radius: 999px; padding: 6px 14px; color: var(--cit-dim); font-weight: 500; text-transform: none; }
+html .MuiAppBar-root .MuiButton-text:hover { background: rgba(255, 255, 255, .08); color: var(--cit-text); }
+html .MuiAppBar-root .MuiIconButton-root { color: var(--cit-dim); }
+html .MuiAppBar-root .MuiIconButton-root:hover { background: rgba(255, 255, 255, .08); color: var(--cit-text); }
+html .MuiAppBar-root .MuiAvatar-root {
+  color: var(--cit-text); border: 2px solid transparent;
+  background: linear-gradient(#16161c, #16161c) padding-box, var(--cit-iris) border-box;
+}
+
+/* Titles: quieter weight contrast, tighter tracking */
+html .sectionTitle { color: var(--cit-text); font-weight: 600; letter-spacing: -.012em; }
+html .sectionTitle-cards { margin-bottom: .55em; }
+html .sectionTitleTextButton .material-icons { color: var(--cit-faint); }
+html h1, html h2, html h3 { letter-spacing: -.01em; }
+
+/* Small things */
+html ::selection { background: rgba(60, 207, 214, .35); color: #fff; }
+html ::-webkit-scrollbar { width: 11px; height: 11px; }
+html ::-webkit-scrollbar-track { background: transparent; }
+html ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .14); border-radius: 999px; border: 3px solid var(--cit-black); }
+html ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .26); }
+html .actionSheet, html .dialog { border-radius: 18px; border: 1px solid var(--cit-line); }

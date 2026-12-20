@@ -1,0 +1,24 @@
+/* Citadel option "cards-iris-ring": the focused (or hovered) card is framed by the wordmark's colours,
+   slowly circling, with a soft halo of the same colours. Inspired by uiverse.io rotating-border cards. */
+@property --cit-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.card .cardBox { transition: transform 280ms var(--cit-ease); }
+.card .cardScalable, .card .cardImageContainer { border-radius: 14px; }
+.card:focus > .cardBox, .card-hoverable:hover > .cardBox { transform: scale(1.06); }
+.card:focus .cardBox .cardScalable, .card-hoverable:hover .cardBox .cardScalable { border-color: transparent !important; }
+
+.card .cardScalable::before, .card .cardScalable::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 18px; z-index: -1; pointer-events: none;
+  background: conic-gradient(from var(--cit-angle), #ea6bbd, #a98fe0, #3ccfd6, #3fd99a, #d9c27a, #ea6bbd);
+  opacity: 0; transition: opacity 280ms var(--cit-ease);
+  animation: cit-orbit 5s linear infinite;
+}
+.card .cardScalable::after { inset: 6px -2px -10px; filter: blur(22px); }
+.card:focus .cardScalable::before, .card-hoverable:hover .cardScalable::before { opacity: 1; }
+.card:focus .cardScalable::after, .card-hoverable:hover .cardScalable::after { opacity: .55; }
+@keyframes cit-orbit { to { --cit-angle: 360deg; } }
+
+.card .cardText { transition: color 280ms var(--cit-ease); }
+.card:focus .cardText-first, .card-hoverable:hover .cardText-first { color: var(--cit-text); font-weight: 600; }
+.layout-tv .padded-top-focusscale { padding-top: 1.6em; margin-top: -1.6em; }
+.layout-tv .padded-bottom-focusscale { padding-bottom: 2.2em; margin-bottom: -2.2em; }

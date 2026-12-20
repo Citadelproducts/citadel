@@ -1,0 +1,40 @@
+/* Citadel option "search-keyboard": the TV-app layout. A compact field and a 6-column keyboard live in a
+   left column; suggestions and results fill the right. Any letter is at most 6 presses away (today up to 27). */
+.layout-tv #searchPage {
+  display: grid; grid-template-columns: 26em minmax(0, 1fr); column-gap: 3em; align-items: start;
+  padding-top: 1em; box-sizing: border-box;
+}
+.layout-tv #searchPage .searchFields { grid-column: 1; grid-row: 1 / span 2; padding-right: 0 !important; position: sticky; top: 5em; }
+.layout-tv #searchPage .searchSuggestions, .layout-tv #searchPage .searchResults { grid-column: 2; grid-row: 1; min-width: 0; margin: 0; padding-top: 0; }
+
+.layout-tv #searchPage .searchfields-icon { display: none; }
+.layout-tv #searchPage .searchFieldsInner .inputContainer { margin: 0; }
+.layout-tv #searchPage .searchfields-txtSearch {
+  box-sizing: border-box; height: 2.4em; padding: 0 .3em; font-size: 1.7em; color: var(--cit-text);
+  background: transparent; border: 0; border-bottom: 2px solid rgba(255, 255, 255, .16); border-radius: 0;
+}
+.layout-tv #searchPage .searchfields-txtSearch:focus { outline: none; border-bottom-color: var(--cit-teal); }
+
+/* 6 x 6 keys (A-Z, 0-9), then Space and Delete as two wide keys */
+.layout-tv #searchPage .alphaPicker-tv { display: grid; grid-template-columns: repeat(6, 1fr); gap: .45em; margin-top: 1.4em; }
+.layout-tv #searchPage .alphaPickerRow { display: contents; }
+.layout-tv #searchPage .alphaPickerRow br { display: none; }
+.layout-tv #searchPage .alphaPickerButton-tv {
+  height: 2.6em; min-width: 0; margin: 0; padding: 0; border-radius: 12px;
+  font-size: 1.05em; font-weight: 600; color: var(--cit-dim); background: rgba(255, 255, 255, .05);
+  transition: transform var(--cit-fast) var(--cit-ease), background var(--cit-fast) var(--cit-ease), color var(--cit-fast) var(--cit-ease);
+}
+.layout-tv #searchPage .alphaPickerButton-tv[data-value=" "], .layout-tv #searchPage .alphaPickerButton-tv[data-value="backspace"] { order: 2; grid-column: span 3; }
+.layout-tv #searchPage .alphaPickerButton-tv:focus {
+  transform: scale(1.08); background: var(--cit-text) !important; color: var(--cit-black) !important;
+  box-shadow: 0 12px 30px -10px rgba(60, 207, 214, .6);
+}
+.layout-tv #searchPage .alphaPickerButton-tv:focus .material-icons { color: var(--cit-black); }
+
+.layout-tv #searchPage .sectionTitle {
+  font-size: .78em; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--cit-faint); padding-left: 0 !important;
+}
+.layout-tv #searchPage .searchSuggestionsList { padding-left: 0 !important; display: flex; flex-direction: column; align-items: flex-start; gap: .3em; }
+.layout-tv #searchPage .searchSuggestionsList .button-link { font-size: 1.5em; font-weight: 400; color: var(--cit-dim); padding: .2em 0; }
+.layout-tv #searchPage .searchSuggestionsList .button-link:focus { color: var(--cit-text); transform: none; background: none; box-shadow: inset 0 -2px 0 var(--cit-teal); }
+.layout-tv #searchPage .searchResults .padded-left { padding-left: 0 !important; }

@@ -1,0 +1,81 @@
+/* Citadel option "login-editorial": pure black, the wordmark large on the left, a hairline,
+   and a minimal form on the right. Underline fields draw an iridescent line from the centre on focus. */
+html[data-citadel-route="login"] .skinHeader, html[data-citadel-route="login"] .MuiAppBar-root { opacity: 0; pointer-events: none; }
+html[data-citadel-route="login"] .backdropContainer { display: none; }
+html[data-citadel-route="login"] .backgroundContainer { background: var(--cit-black) !important; }
+
+#loginPage { display: flex; align-items: center; min-height: 100vh; padding: 0 !important; box-sizing: border-box; }
+#loginPage > div {
+  display: grid; grid-template-columns: minmax(0, 1.15fr) 1px minmax(320px, 420px); column-gap: 7vw; align-items: center;
+  width: min(1320px, 86vw); margin: 0 auto !important; padding: 0 !important;
+}
+#loginPage > div::before {
+  content: ""; grid-column: 1; grid-row: 1 / span 3; height: 13vw; max-height: 190px;
+  background: url(../citadel-logo.png) left center / contain no-repeat;
+  animation: cit-in-left 1.1s var(--cit-ease) both;
+}
+#loginPage > div::after {
+  content: ""; grid-column: 2; grid-row: 1 / span 3; align-self: stretch; min-height: 420px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .16), transparent);
+  animation: cit-fade 1.4s .2s var(--cit-ease) both;
+}
+#loginPage .manualLoginForm, #loginPage .visualLoginForm, #loginPage .readOnlyContent {
+  grid-column: 3; width: 100%; max-width: none; margin: 0 !important;
+  animation: cit-in-right 1s .15s var(--cit-ease) both;
+}
+@keyframes cit-in-left { from { opacity: 0; transform: translateX(-36px); } }
+@keyframes cit-in-right { from { opacity: 0; transform: translateX(28px); } }
+@keyframes cit-fade { from { opacity: 0; } }
+
+#loginPage .manualLoginForm > div:first-child { justify-content: flex-start; padding: 0; }
+#loginPage .sectionTitle { font-size: 2.3rem; font-weight: 400; letter-spacing: -.02em; color: var(--cit-text); margin: 0 0 40px; }
+
+#loginPage .inputContainer { position: relative; margin-bottom: 30px; }
+#loginPage .inputLabel {
+  display: block; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--cit-faint) !important; transition: color var(--cit-fast) var(--cit-ease);
+}
+#loginPage .inputContainer:focus-within .inputLabel { color: var(--cit-text) !important; }
+#loginPage .emby-input {
+  height: 46px; padding: 0; font-size: 1.2rem; color: var(--cit-text);
+  background: transparent; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .18); border-radius: 0;
+}
+#loginPage .emby-input:focus { outline: none; background: transparent; }
+#loginPage .inputContainer::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--cit-iris); transform: scaleX(0); transition: transform var(--cit-slow) var(--cit-ease);
+}
+#loginPage .inputContainer:focus-within::after { transform: scaleX(1); }
+
+#loginPage .checkboxContainer { margin: 0 0 34px; }
+#loginPage .checkboxLabel { color: var(--cit-dim); }
+#loginPage .checkboxOutline { border-radius: 6px; border: 1.5px solid rgba(255, 255, 255, .25); background: none; }
+#loginPage .emby-checkbox:checked + span + .checkboxOutline { background: var(--cit-text); border-color: var(--cit-text); }
+#loginPage .emby-checkbox:checked + span + .checkboxOutline .checkboxIcon { color: var(--cit-black); }
+
+#loginPage .button-submit {
+  height: 56px; border-radius: 999px; margin: 0; border: 0;
+  background: var(--cit-text); color: var(--cit-black); font-size: 1.02rem; font-weight: 700; letter-spacing: .03em;
+  transition: transform var(--cit-fast) var(--cit-ease), box-shadow var(--cit-fast) var(--cit-ease);
+}
+#loginPage .button-submit:hover, #loginPage .button-submit:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 3px var(--cit-black), 0 0 0 5px var(--cit-teal), 0 18px 50px -14px rgba(60, 207, 214, .55);
+}
+
+#loginPage .readOnlyContent { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 26px !important; }
+#loginPage .readOnlyContent .emby-button.cancel {
+  width: auto; margin: 0; padding: 6px 0; background: none; border-radius: 0;
+  color: var(--cit-faint); font-weight: 500; font-size: .92rem;
+  border-bottom: 1px solid transparent; transition: color var(--cit-fast) var(--cit-ease), border-color var(--cit-fast) var(--cit-ease);
+}
+#loginPage .readOnlyContent .emby-button.cancel:hover, #loginPage .readOnlyContent .emby-button.cancel:focus { color: var(--cit-text); border-bottom-color: var(--cit-teal); }
+#loginPage .loginDisclaimerContainer { flex-basis: 100%; margin: 0; color: var(--cit-faint); font-size: .8rem; }
+#loginPage .loginDisclaimer:empty { display: none; }
+
+@media (max-width: 900px) {
+  #loginPage > div { grid-template-columns: 1fr; row-gap: 0; width: 88vw; }
+  #loginPage > div::before { grid-row: auto; height: 64px; margin-bottom: 48px; background-position: left center; }
+  #loginPage > div::after { display: none; }
+  #loginPage .manualLoginForm, #loginPage .visualLoginForm, #loginPage .readOnlyContent { grid-column: 1; }
+}

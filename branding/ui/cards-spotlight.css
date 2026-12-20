@@ -1,0 +1,11 @@
+/* Citadel option "cards-spotlight": when one card in a row has focus (or the mouse), the others dim and lose
+   colour, so the eye lands on one title. Inspired by uiverse.io blur-the-siblings cards. Works with any card style. */
+.card .cardScalable { transition: filter 360ms var(--cit-ease), opacity 360ms var(--cit-ease); }
+.card .cardFooter { transition: opacity 360ms var(--cit-ease); }
+.itemsContainer:focus-within .card:not(:focus) .cardScalable,
+.itemsContainer:hover .card-hoverable:not(:hover) .cardScalable { filter: brightness(.42) saturate(.35); }
+.itemsContainer:focus-within .card:not(:focus) .cardFooter,
+.itemsContainer:hover .card-hoverable:not(:hover) .cardFooter { opacity: .45; }
+.card:focus > .cardBox, .card-hoverable:hover > .cardBox { transform: scale(1.05); transition: transform 300ms var(--cit-ease); }
+.card:focus .cardBox .cardScalable { border-color: transparent !important; }
+.card .cardScalable, .card .cardImageContainer { border-radius: 12px; }
